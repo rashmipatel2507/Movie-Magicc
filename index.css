@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-beige: #F5EBD9;
+    --bg-cream: #FAF4E8;
+    --bg-sand: #EADBC0;
+    --bg-chocolate: #2A160E;
+    --bg-espresso: #3B2116;
+    --accent-caramel: #C88A3B;
+    --accent-gold: #DFB16B;
+    --text-chocolate: #2C1810;
+    --text-cocoa: #5B3C2B;
+    --text-cream: #FAF4E8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-serif-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-mono-ticket {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Decorative cinema film strip perforations along page edges */
+.film-strip-edge {
+  background-color: #26130C;
+  background-image:
+    linear-gradient(to bottom, transparent 0%, transparent 32%, #F5EBD9 32%, #F5EBD9 68%, transparent 68%, transparent 100%);
+  background-size: 10px 26px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+.film-strip-horizontal {
+  background-color: #24120B;
+  background-image:
+    linear-gradient(to right, transparent 0%, transparent 30%, #D9A962 30%, #D9A962 70%, transparent 70%, transparent 100%);
+  background-size: 28px 9px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Warm spotlight shimmer */
+@keyframes gentleTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.sparkle-twinkle {
+  animation: gentleTwinkle 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle-twinkle {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
